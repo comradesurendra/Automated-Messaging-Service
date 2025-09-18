@@ -1,0 +1,117 @@
+basePath: /api/v1
+definitions:
+  models.MessageResponse:
+    properties:
+      created_at:
+        type: string
+      is_sent:
+        type: boolean
+      message_id:
+        type: string
+      msg_template:
+        type: string
+      target_user:
+        type: string
+      updated_at:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: A messaging service with PostgreSQL and Redis integration
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Automated Messaging Service API
+  version: "1.0"
+paths:
+  /auto-send/start:
+    post:
+      consumes:
+      - application/json
+      description: Start the automatic message sending process
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Start automatic message sending
+      tags:
+      - auto-send
+  /auto-send/stop:
+    post:
+      consumes:
+      - application/json
+      description: Stop the automatic message sending process
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Stop automatic message sending
+      tags:
+      - auto-send
+  /messages/sent:
+    get:
+      consumes:
+      - application/json
+      description: Get all messages that have been successfully sent (cached in Redis)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.MessageResponse'
+            type: array
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get list of sent messages
+      tags:
+      - messages
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: x-ins-auth-key
+    type: apiKey
+swagger: "2.0"
+tags:
+- description: Message management endpoints
+  name: messages
+- description: Automatic message sending endpoints
+  name: auto-send
